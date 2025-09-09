@@ -8,8 +8,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +21,904 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Line clamp utilities for text truncation */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar Styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f3f4f6;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* ContentEditor List Styles */
+.content-preview ul,
+.content-preview ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.content-preview ul {
+  list-style-type: disc;
+}
+
+.content-preview ol {
+  list-style-type: decimal;
+}
+
+.content-preview li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+
+/* Nested list styles */
+.content-preview ul ul,
+.content-preview ol ol,
+.content-preview ul ol,
+.content-preview ol ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.content-preview ul ul {
+  list-style-type: circle;
+}
+
+.content-preview ul ul ul {
+  list-style-type: square;
+}
+
+.content-preview ol ol {
+  list-style-type: lower-alpha;
+}
+
+.content-preview ol ol ol {
+  list-style-type: lower-roman;
+}
+
+/* ContentEditor area list styles */
+.content-editor ul,
+.content-editor ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.content-editor ul {
+  list-style-type: disc;
+}
+
+.content-editor ol {
+  list-style-type: decimal;
+}
+
+.content-editor li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+
+/* Nested list styles for editor */
+.content-editor ul ul,
+.content-editor ol ol,
+.content-editor ul ol,
+.content-editor ol ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.content-editor ul ul {
+  list-style-type: circle;
+}
+
+.content-editor ul ul ul {
+  list-style-type: square;
+}
+
+.content-editor ol ol {
+  list-style-type: lower-alpha;
+}
+
+.content-editor ol ol ol {
+  list-style-type: lower-roman;
+}
+
+/* Prose-like styling for better readability */
+.content-preview,
+.content-editor {
+  line-height: 1.7;
+}
+
+.content-preview h1,
+.content-preview h2,
+.content-preview h3,
+.content-preview h4,
+.content-preview h5,
+.content-preview h6,
+.content-editor h1,
+.content-editor h2,
+.content-editor h3,
+.content-editor h4,
+.content-editor h5,
+.content-editor h6 {
+  margin: 1.5rem 0 0.75rem 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.content-preview h1,
+.content-editor h1 {
+  font-size: 2rem;
+}
+
+.content-preview h2,
+.content-editor h2 {
+  font-size: 1.75rem;
+}
+
+.content-preview h3,
+.content-editor h3 {
+  font-size: 1.5rem;
+}
+
+.content-preview h4,
+.content-editor h4 {
+  font-size: 1.25rem;
+}
+
+.content-preview h5,
+.content-editor h5 {
+  font-size: 1.125rem;
+}
+
+.content-preview h6,
+.content-editor h6 {
+  font-size: 1rem;
+}
+
+.content-preview p,
+.content-editor p {
+  margin: 0.75rem 0;
+}
+
+.content-preview blockquote,
+.content-editor blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid #e5e7eb;
+  font-style: italic;
+  color: #6b7280;
+}
+
+.content-preview code,
+.content-editor code {
+  background-color: #f3f4f6;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: monospace;
+  font-size: 0.875em;
+}
+
+.content-preview pre,
+.content-editor pre {
+  background-color: #f3f4f6;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  overflow: auto;
+  margin: 1rem 0;
+  font-family: monospace;
+}
+
+.content-preview hr,
+.content-editor hr {
+  margin: 1rem 0;
+  border: none;
+  border-top: 1px solid #d1d5db;
+}
+
+.content-preview table,
+.content-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid #d1d5db;
+}
+
+.content-preview th,
+.content-preview td,
+.content-editor th,
+.content-editor td {
+  border: 1px solid #d1d5db;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.content-preview th,
+.content-editor th {
+  background-color: #f9fafb;
+  font-weight: bold;
+}
+
+/* Additional list styling for better rendering */
+.content-preview ul li::marker,
+.content-editor ul li::marker {
+  color: #374151;
+}
+
+.content-preview ol li::marker,
+.content-editor ol li::marker {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Ensure list items have proper display */
+.content-preview li,
+.content-editor li {
+  display: list-item;
+}
+
+/* Fix for any potential list-style issues */
+.content-preview ul,
+.content-editor ul {
+  list-style-position: outside;
+}
+
+.content-preview ol,
+.content-editor ol {
+  list-style-position: outside;
+}
+
+/* Ensure proper spacing for mixed content */
+.content-preview li p,
+.content-editor li p {
+  margin: 0.25rem 0;
+}
+
+.content-preview li:first-child,
+.content-editor li:first-child {
+  margin-top: 0;
+}
+
+.content-preview li:last-child,
+.content-editor li:last-child {
+  margin-bottom: 0;
+}
+
+/* Content Preview Container Styles */
+.content-preview {
+  overflow: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Image and Figure Styles */
+.content-preview img,
+.content-editor img {
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  display: block;
+  margin: 0.5rem auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+/* Specific styles for preview images to ensure container compliance */
+.content-preview .preview-image {
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0.5rem auto !important;
+  box-sizing: border-box !important;
+}
+
+.content-preview figure,
+.content-editor figure {
+  margin: 1rem 0;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Specific styles for preview figures */
+.content-preview .preview-figure {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.content-preview figcaption,
+.content-editor figcaption {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+  font-style: italic;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.content-preview .preview-caption {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Image hover effects for better UX */
+.content-preview img:hover,
+.content-editor img:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+/* Image styling classes for enhanced editor */
+.content-preview img[data-alignment="left"],
+.content-editor img[data-alignment="left"] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.content-preview img[data-alignment="center"],
+.content-editor img[data-alignment="center"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content-preview img[data-alignment="right"],
+.content-editor img[data-alignment="right"] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.content-preview img[data-alignment="float-left"],
+.content-editor img[data-alignment="float-left"] {
+  float: left;
+  margin-right: 1rem;
+  margin-bottom: 1rem;
+}
+
+.content-preview img[data-alignment="float-right"],
+.content-editor img[data-alignment="float-right"] {
+  float: right;
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Image size classes with container constraints */
+.content-preview img[data-size="small"],
+.content-editor img[data-size="small"] {
+  max-width: min(300px, 100%);
+  width: auto;
+}
+
+.content-preview img[data-size="medium"],
+.content-editor img[data-size="medium"] {
+  max-width: min(600px, 100%);
+  width: auto;
+}
+
+.content-preview img[data-size="large"],
+.content-editor img[data-size="large"] {
+  max-width: min(900px, 100%);
+  width: auto;
+}
+
+/* Original size should still respect container bounds */
+.content-preview img[data-size="original"],
+.content-editor img[data-size="original"] {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+/* Shadow intensity classes */
+.content-preview img[data-shadow="light"],
+.content-editor img[data-shadow="light"] {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.content-preview img[data-shadow="medium"],
+.content-editor img[data-shadow="medium"] {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.content-preview img[data-shadow="heavy"],
+.content-editor img[data-shadow="heavy"] {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Border radius classes */
+.content-preview img[data-shape="rounded"],
+.content-editor img[data-shape="rounded"] {
+  border-radius: 0.5rem;
+}
+
+.content-preview img[data-shape="circle"],
+.content-editor img[data-shape="circle"] {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Filter classes */
+.content-preview img[data-filter="grayscale"],
+.content-editor img[data-filter="grayscale"] {
+  filter: grayscale(100%);
+}
+
+.content-preview img[data-filter="sepia"],
+.content-editor img[data-filter="sepia"] {
+  filter: sepia(100%);
+}
+
+.content-preview img[data-filter="blur"],
+.content-editor img[data-filter="blur"] {
+  filter: blur(2px);
+}
+
+/* Responsive image handling */
+@media (max-width: 768px) {
+  .content-preview,
+  .content-editor {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .content-preview img,
+  .content-editor img {
+    margin: 0.75rem auto !important;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .content-preview figure,
+  .content-editor figure {
+    margin: 0.75rem 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Reset floats on mobile */
+  .content-preview img[data-alignment="float-left"],
+  .content-preview img[data-alignment="float-right"],
+  .content-editor img[data-alignment="float-left"],
+  .content-editor img[data-alignment="float-right"] {
+    float: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  /* Ensure all sizes respect mobile constraints */
+  .content-preview img[data-size="large"],
+  .content-preview img[data-size="medium"],
+  .content-preview img[data-size="small"],
+  .content-preview img[data-size="original"],
+  .content-editor img[data-size="large"],
+  .content-editor img[data-size="medium"],
+  .content-editor img[data-size="small"],
+  .content-editor img[data-size="original"] {
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Ensure preview images are contained */
+  .content-preview .preview-image,
+  .content-preview .preview-figure {
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Additional container safety measures */
+.content-preview * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Prevent any element from causing horizontal overflow */
+.content-preview {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Ensure tables are responsive in preview */
+.content-preview table {
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap;
+}
+
+.content-preview table tbody,
+.content-preview table thead,
+.content-preview table tr {
+  display: table;
+  width: 100%;
+}
+
+/* Handle very wide content gracefully */
+.content-preview pre,
+.content-preview code {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Ensure floated images don't break container */
+.content-preview img[style*="float"] {
+  max-width: 50% !important;
+}
+
+@media (max-width: 480px) {
+  .content-preview img[style*="float"] {
+    float: none !important;
+    max-width: 100% !important;
+    margin: 0.5rem auto !important;
+    display: block !important;
+  }
+}
+
+/* Custom slider styling for ImageUploadDialog */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.slider::-moz-range-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom toggle switch styling */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #e5e7eb;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+input:checked + .toggle-slider {
+  background-color: #3b82f6;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(20px);
+}
+
+/* Focus styles for accessibility */
+.toggle-slider:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Image upload dialog animations */
+.image-upload-dialog {
+  animation: fadeInScale 0.2s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tab transition animations */
+.tab-content {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Image Layout Container Styles */
+.image-layout-container {
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 1rem 0;
+}
+
+.image-layout-container.layout-flexbox {
+  display: flex;
+}
+
+.image-layout-container.layout-grid {
+  display: grid;
+}
+
+/* Ensure images in layout containers are responsive */
+.image-layout-container img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Flexbox layout specific styles */
+.layout-flexbox img {
+  flex-shrink: 0;
+  min-width: 0; /* Prevent flex items from overflowing */
+}
+
+/* Grid layout specific styles */
+.layout-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Responsive behavior for layout containers */
+@media (max-width: 768px) {
+  .image-layout-container.layout-flexbox {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .image-layout-container.layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .image-layout-container img {
+    max-width: 100% !important;
+    margin: 0.5rem 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-layout-container {
+    margin: 0.75rem 0;
+  }
+
+  .image-layout-container img {
+    margin: 0.25rem 0 !important;
+  }
+}
+
+/* Layout container hover effects */
+.image-layout-container:hover img {
+  transition: transform 0.2s ease-in-out;
+}
+
+.layout-flexbox:hover img:hover {
+  transform: scale(1.02);
+}
+
+.layout-grid:hover img:hover {
+  transform: scale(1.05);
+  z-index: 1;
+  position: relative;
+}
+
+.sticky-toolbar-container.is-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
+  border-radius: 0;
+  border-bottom: none;
+  animation: slideDown 0.2s ease-out;
+}
+
+.editor-dropdown.is-sticky {
+  position: fixed;
+  top: 41px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  /* border-bottom: 1px solid #e5e7eb; */
+  animation: slideDown 0.2s ease-out;
+}
+
+/* Sticky toolbar animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Add padding to editor content when toolbar is sticky */
+.sticky-toolbar-container.is-sticky ~ .editor-content-container {
+  padding-top: 80px; /* Adjust based on toolbar height */
+  transition: padding-top 0.2s ease-in-out;
+}
+
+/* Responsive sticky toolbar */
+@media (max-width: 768px) {
+  .sticky-toolbar-container.is-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .sticky-toolbar-container.is-sticky ~ .editor-content-container {
+    padding-top: 100px; /* More padding on mobile due to larger toolbar */
+  }
+}
+
+@media (max-width: 480px) {
+  .sticky-toolbar-container.is-sticky ~ .editor-content-container {
+    padding-top: 120px; /* Even more padding on small mobile screens */
+  }
+}
+
+/* Ensure toolbar buttons remain functional when sticky */
+.sticky-toolbar-container.is-sticky button {
+  pointer-events: auto;
+}
+
+.sticky-toolbar-container.is-sticky .dropdown-menu {
+  position: fixed;
+  z-index: 1001;
+}
+
+/* Smooth transition for toolbar background */
+.sticky-toolbar-container {
+  background: linear-gradient(to bottom, #ffffff 0%, #ffffff 100%);
+}
+
+.sticky-toolbar-container.is-sticky {
+  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+  backdrop-filter: blur(8px);
+}
+
+/* Enhanced visual feedback for sticky state */
+.sticky-toolbar-container.is-sticky::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
